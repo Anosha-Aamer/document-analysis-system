@@ -8,6 +8,7 @@ from langchain_core.runnables import RunnableParallel, RunnablePassthrough, Runn
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langfuse.langchain import CallbackHandler
 
 from app.database import SessionLocal
 from app.models import Chunk
@@ -86,3 +87,11 @@ def get_qa_chain():
     ).assign(answer=answer_chain)
 
     return _rag_chain
+
+_langfuse_handler = None
+
+def get_langfuse_handler():
+    global _langfuse_handler
+    if _langfuse_handler is None:
+        _langfuse_handler = CallbackHandler()
+    return _langfuse_handler
